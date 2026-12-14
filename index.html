@@ -8,90 +8,125 @@
   <link rel="manifest" href="manifest.json" />
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f0fdfa; color: #0f172a; padding-bottom: 64px; }
-    header { background: #0f766e; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 20; }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    header p { margin: 3px 0 0; font-size: 0.82rem; opacity: 0.92; }
+    body { margin: 0; background: #f0fdfa; color: #0f172a; padding-bottom: 70px; }
 
-    .tabs { display: flex; gap: 6px; padding: 10px 14px 0; max-width: 860px; margin: 0 auto; }
-    .tab-btn { flex: 1; padding: 10px 8px; border: 1px solid #99f6e4; background: #fff; color: #0f766e; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    header { background: #0f766e; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    header h1 { margin: 0; font-size: 1.12rem; }
+    header p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.92; }
+    .net-pill { font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.18); white-space: nowrap; }
+
+    .wrap { max-width: 900px; margin: 12px auto; padding: 0 14px; }
+
+    /* DASHBOARD FUPI JUU */
+    .dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .dash-grid { grid-template-columns: repeat(4, 1fr); } }
+    .dash-card { background: #fff; border-radius: 12px; padding: 11px 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); border-left: 4px solid #0f766e; }
+    .dash-card.warn { border-left-color: #d97706; }
+    .dash-card.debt { border-left-color: #dc2626; }
+    .dash-card.info { border-left-color: #1d4ed8; }
+    .dash-label { font-size: 0.74rem; color: #64748b; font-weight: 600; }
+    .dash-num { font-size: 1.05rem; font-weight: 800; margin-top: 3px; color: #0f172a; }
+    .dash-num.debt-txt { color: #b91c1c; }
+
+    /* TABS */
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn { flex: 1; padding: 10px 8px; border: 1px solid #99f6e4; background: #fff; color: #0f766e; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
     .tab-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
 
-    .container { max-width: 860px; margin: 12px auto; padding: 0 14px; }
     .panel { display: none; }
     .panel.active { display: block; }
 
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-card { background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06); }
-    .stat-label { font-size: 0.74rem; color: #64748b; }
-    .stat-val { font-size: 0.98rem; font-weight: 800; margin-top: 2px; color: #0f172a; }
-    .stat-debt { color: #b91c1c; }
-
-    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
-    .card h2 { margin: 0 0 10px; font-size: 1.02rem; color: #0f172a; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07); }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: #0f172a; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
     input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; background: #fff; }
-    textarea { min-height: 66px; resize: vertical; }
+    textarea { min-height: 64px; resize: vertical; }
 
-    .btn { border: none; border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
-    .btn-primary { background: #0f766e; color: #fff; width: 100%; justify-content: center; margin-top: 10px; padding: 11px; font-size: 0.92rem; }
+    .btn { border: none; border-radius: 8px; padding: 8px 12px; font-size: 0.83rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-primary { background: #0f766e; color: #fff; width: 100%; margin-top: 10px; padding: 11px; font-size: 0.92rem; }
     .btn-call { background: #1d4ed8; color: #fff; }
     .btn-sms { background: #475569; color: #fff; }
     .btn-wa { background: #16a34a; color: #fff; }
     .btn-pay { background: #0d9488; color: #fff; }
     .btn-del { background: #dc2626; color: #fff; }
+    .btn-backup { background: #0f172a; color: #fff; }
+    .btn-cloud { background: #2563eb; color: #fff; }
+    .btn-restore { background: #d97706; color: #fff; }
 
     .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; display: inline-block; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
     .badge-debt { background: #fee2e2; color: #991b1b; }
     .badge-paid { background: #dcfce7; color: #166534; }
     .badge-due { background: #fef3c7; color: #92400e; }
 
     .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .chip { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .chip { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 999px; padding: 6px 12px; font-size: 0.79rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    .search-box { width: 100%; padding: 10px 12px; border: 1px solid #99f6e4; border-radius: 10px; font-size: 0.92rem; margin-bottom: 10px; background: #fff; }
-    .meta { font-size: 0.84rem; color: #475569; margin: 4px 0; }
-    .money-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 0.84rem; }
+    .search-box { width: 100%; padding: 10px 12px; border: 1px solid #99f6e4; border-radius: 10px; font-size: 0.9rem; margin-bottom: 10px; background: #fff; }
+    .meta { font-size: 0.83rem; color: #475569; margin: 4px 0; }
+    .money-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 0.83rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>VetCare TZ</h1>
-    <p>Wateja • Daftari la Matibabu • Madeni & Vikumbusho</p>
+    <div>
+      <h1>VetCare TZ</h1>
+      <p>Kumbukumbu za Mifugo • Offline & Backup</p>
+    </div>
+    <span id="netStatus" class="net-pill">Inakagua...</span>
   </header>
 
-  <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="clientsTab">1. Wateja</button>
-    <button type="button" class="tab-btn" data-tab="recordsTab">2. Daftari la Matibabu</button>
-    <button type="button" class="tab-btn" data-tab="debtsTab">3. Madeni</button>
-  </div>
-
-  <div class="container">
-    <div class="summary-grid">
-      <div class="stat-card">
-        <div class="stat-label">Wateja</div>
-        <div class="stat-val" id="statClients">0</div>
+  <div class="wrap">
+    <!-- DASHBOARD FUPI JUU -->
+    <div class="dash-grid">
+      <div class="dash-card info">
+        <div class="dash-label">Wateja</div>
+        <div class="dash-num" id="dClients">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Kumbukumbu</div>
-        <div class="stat-val" id="statRecords">0</div>
+      <div class="dash-card warn">
+        <div class="dash-label">Vikumbusho (Marudio)</div>
+        <div class="dash-num" id="dReminders">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Jumla ya Madeni</div>
-        <div class="stat-val stat-debt" id="statDebts">TZS 0</div>
+      <div class="dash-card debt">
+        <div class="dash-label">Jumla ya Madeni</div>
+        <div class="dash-num debt-txt" id="dDebts">TZS 0</div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-label">Kumbukumbu Zote</div>
+        <div class="dash-num" id="dRecords">0</div>
       </div>
     </div>
 
-    <!-- SEHEMU 1: WATEJA PEKEE -->
+    <!-- SEHEMU YA BACKUP & RESTORE -->
+    <div class="card">
+      <h2>Hifadhi Nakala (Backup) & Rejesha Data</h2>
+      <p class="meta" id="backupMeta">Backup ya mwisho: Hakijafanywa bado</p>
+      <div class="actions">
+        <button type="button" class="btn btn-backup" id="btnDownloadBackup">Pakua Backup (.json)</button>
+        <button type="button" class="btn btn-cloud" id="btnShareBackup">Tuma / Hifadhi Cloud (Drive)</button>
+        <label class="btn btn-restore" style="margin:0;">
+          Rejesha Backup
+          <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <!-- TABS KUU -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="clientsTab">Wateja</button>
+      <button type="button" class="tab-btn" data-tab="recordsTab">Daftari</button>
+      <button type="button" class="tab-btn" data-tab="debtsTab">Madeni & Vikumbusho</button>
+    </div>
+
+    <!-- 1. WATEJA -->
     <section id="clientsTab" class="panel active">
       <form class="card" id="clientForm">
-        <h2>Sajili Mteja Mpya</h2>
+        <h2>Sajili Mteja</h2>
         <div class="grid">
           <div>
-            <label>Jina Kamili la Mteja *</label>
+            <label>Jina la Mteja *</label>
             <input type="text" id="cName" required placeholder="Mf. Musa Juma" />
           </div>
           <div>
@@ -99,7 +134,7 @@
             <input type="tel" id="cPhone" required placeholder="Mf. 0712345678" />
           </div>
           <div>
-            <label>Eneo / Mtaa *</label>
+            <label>Eneo *</label>
             <input type="text" id="cLocation" required placeholder="Mf. Mbezi, Dar es Salaam" />
           </div>
         </div>
@@ -110,80 +145,92 @@
       <div id="clientsList"></div>
     </section>
 
-    <!-- SEHEMU 2: DAFTARI LA MATIBABU & VICHUJIO -->
+    <!-- 2. DAFTARI LA MATIBABU -->
     <section id="recordsTab" class="panel">
       <form class="card" id="recordForm">
         <h2>Ingiza Kumbukumbu ya Matibabu / Chanjo</h2>
         <div class="grid">
           <div>
-            <label>Chagua Mteja Aliyesajiliwa *</label>
+            <label>Chagua Mteja *</label>
             <select id="rClientSelect" required></select>
           </div>
           <div>
             <label>Mnyama na Idadi *</label>
-            <input type="text" id="rAnimal" required placeholder="Mf. Ng'ombe 3 / Mbwa 1" />
+            <input type="text" id="rAnimal" required placeholder="Mf. Ng'ombe 2 / Kuku 100" />
           </div>
           <div>
             <label>Tarehe ya Huduma *</label>
             <input type="date" id="rServiceDate" required />
           </div>
           <div>
-            <label>Tarehe ya Marudio</label>
+            <label>Tarehe ya Kikumbusho / Marudio</label>
             <input type="date" id="rNextDate" />
           </div>
           <div>
-            <label>Gharama ya Huduma (TZS)</label>
+            <label>Gharama (TZS)</label>
             <input type="number" id="rCost" min="0" step="100" value="0" />
           </div>
           <div>
-            <label>Kiasi Kilicholipwa (TZS)</label>
+            <label>Alicholipa (TZS)</label>
             <input type="number" id="rPaid" min="0" step="100" value="0" />
           </div>
         </div>
-
         <div class="grid" style="margin-top:10px;">
           <div>
-            <label>Dalili Zilizoonakana</label>
+            <label>Dalili</label>
             <textarea id="rSymptoms" placeholder="Mf. Homa, kukosa hamu ya kula..."></textarea>
           </div>
           <div>
-            <label>Ugonjwa / Matibabu na Dawa</label>
-            <textarea id="rTreatment" placeholder="Mf. ECF - Oxytetracycline, Butalex..."></textarea>
+            <label>Matibabu / Chanjo / Dawa</label>
+            <textarea id="rTreatment" placeholder="Mf. Chanjo / Oxytetracycline..."></textarea>
           </div>
         </div>
-
         <button type="submit" class="btn btn-primary">Hifadhi Kwenye Daftari</button>
       </form>
 
-      <input type="search" id="recordSearch" class="search-box" placeholder="Tafuta kwenye daftari (mteja, ugonjwa, dawa, mnyama)..." />
+      <input type="search" id="recordSearch" class="search-box" placeholder="Tafuta kwenye daftari..." />
 
       <div class="filter-bar" id="filterChips">
-        <button type="button" class="chip active" data-filter="all">Kumbukumbu Zote</button>
+        <button type="button" class="chip active" data-filter="all">Zote</button>
         <button type="button" class="chip" data-filter="debt">Wenye Madeni</button>
-        <button type="button" class="chip" data-filter="paid">Wamelipa Wote</button>
-        <button type="button" class="chip" data-filter="followup">Wana Marudio</button>
+        <button type="button" class="chip" data-filter="paid">Wamelipa</button>
+        <button type="button" class="chip" data-filter="followup">Vikumbusho / Marudio</button>
       </div>
 
       <div id="recordsList"></div>
     </section>
 
-    <!-- SEHEMU 3: MADENI YA WATEJA -->
+    <!-- 3. MADENI & VIKUMBUSHO -->
     <section id="debtsTab" class="panel">
       <div class="card">
-        <h2>Orodha ya Wateja Wenye Madeni</h2>
-        <p class="meta">Hapa unaona kumbukumbu zenye baki la malipo pekee na unaweza kurekodi malipo yanapoingia.</p>
+        <h2>Vikumbusho vya Marudio</h2>
+        <div id="remindersList"></div>
       </div>
-      <div id="debtsList"></div>
+
+      <div class="card">
+        <h2>Orodha ya Madeni</h2>
+        <div id="debtsList"></div>
+      </div>
     </section>
   </div>
 
   <script>
     const CLIENTS_KEY = 'vetcare_tz_clients_v1';
     const RECORDS_KEY = 'vetcare_tz_records_v2';
+    const BACKUP_META_KEY = 'vetcare_tz_last_backup_v1';
 
     let activeFilter = 'all';
-
     const el = (id) => document.getElementById(id);
+
+    function updateNetBadge() {
+      const online = navigator.onLine;
+      const badge = el('netStatus');
+      badge.textContent = online ? 'Online' : 'Offline Mode';
+      badge.style.background = online ? 'rgba(255,255,255,0.2)' : '#b45309';
+    }
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+    updateNetBadge();
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -209,21 +256,17 @@
     function loadJson(key) {
       try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
     }
-
     function saveJson(key, val) {
       localStorage.setItem(key, JSON.stringify(val));
     }
-
     function fmtMoney(n) {
       return 'TZS ' + Number(n || 0).toLocaleString('en-US');
     }
-
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
     }
-
     function formatWaPhone(raw) {
       const d = String(raw || '').replace(/\D/g, '');
       if (d.startsWith('0')) return '255' + d.slice(1);
@@ -231,15 +274,101 @@
       return d;
     }
 
+    function buildBackupObject() {
+      return {
+        app: 'VetCare TZ',
+        exportedAt: new Date().toISOString(),
+        clients: loadJson(CLIENTS_KEY),
+        records: loadJson(RECORDS_KEY)
+      };
+    }
+
+    function markBackupDone() {
+      const nowStr = new Date().toLocaleString();
+      localStorage.setItem(BACKUP_META_KEY, nowStr);
+      el('backupMeta').textContent = 'Backup ya mwisho: ' + nowStr;
+    }
+
+    function getBackupFile() {
+      const payload = JSON.stringify(buildBackupObject(), null, 2);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const file = new File([blob], `vetcare-tz-backup-${stamp}.json`, { type: 'application/json' });
+      return { blob, file, filename: `vetcare-tz-backup-${stamp}.json` };
+    }
+
+    el('btnDownloadBackup').addEventListener('click', () => {
+      const { blob, filename } = getBackupFile();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      markBackupDone();
+    });
+
+    el('btnShareBackup').addEventListener('click', async () => {
+      const { file, blob, filename } = getBackupFile();
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: 'VetCare TZ Backup',
+            text: 'Hifadhi nakala ya data za VetCare TZ',
+            files: [file]
+          });
+          markBackupDone();
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      markBackupDone();
+      alert('Faili la backup limepakuliwa. Fungua Google Drive kisha pakia faili hilo kutoka Downloads.');
+    });
+
+    el('restoreFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!Array.isArray(parsed.clients) || !Array.isArray(parsed.records)) {
+            alert('Faili hili halina muundo sahihi wa backup ya VetCare TZ.');
+            return;
+          }
+          saveJson(CLIENTS_KEY, parsed.clients);
+          saveJson(RECORDS_KEY, parsed.records);
+          renderAll();
+          alert('Backup imerejeshwa kikamilifu!');
+        } catch {
+          alert('Imeshindikana kusoma faili la backup.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
     function populateClientSelect() {
       const clients = loadJson(CLIENTS_KEY);
       const select = el('rClientSelect');
       if (!clients.length) {
-        select.innerHTML = '<option value="">-- Sajili mteja kwanza kwenye tab ya 1. Wateja --</option>';
+        select.innerHTML = '<option value="">-- Sajili mteja kwanza kwenye tab ya Wateja --</option>';
         return;
       }
       select.innerHTML = '<option value="">-- Chagua Mteja --</option>' +
-        clients.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.phone)} - ${escapeHtml(c.location)})</option>`).join('');
+        clients.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.phone)})</option>`).join('');
     }
 
     el('clientForm').addEventListener('submit', (e) => {
@@ -258,15 +387,11 @@
 
     el('recordForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const clients = loadJson(CLIENTS_KEY);
-      const client = clients.find((c) => c.id === el('rClientSelect').value);
+      const client = loadJson(CLIENTS_KEY).find((c) => c.id === el('rClientSelect').value);
       if (!client) {
-        alert('Tafadhali chagua mteja aliyesajiliwa kwanza.');
+        alert('Chagua mteja aliyesajiliwa kwanza.');
         return;
       }
-      const cost = Math.max(0, Number(el('rCost').value || 0));
-      const paid = Math.max(0, Number(el('rPaid').value || 0));
-
       const records = loadJson(RECORDS_KEY);
       records.unshift({
         id: String(Date.now()),
@@ -277,8 +402,8 @@
         animal: el('rAnimal').value.trim(),
         serviceDate: el('rServiceDate').value,
         nextDate: el('rNextDate').value,
-        cost,
-        paid,
+        cost: Math.max(0, Number(el('rCost').value || 0)),
+        paid: Math.max(0, Number(el('rPaid').value || 0)),
         symptoms: el('rSymptoms').value.trim(),
         treatment: el('rTreatment').value.trim()
       });
@@ -295,13 +420,10 @@
       const rec = records.find((r) => r.id === id);
       if (!rec) return;
       const balance = Math.max(0, Number(rec.cost || 0) - Number(rec.paid || 0));
-      const input = prompt(`Deni la ${rec.clientName} ni ${fmtMoney(balance)}. Weka kiasi kinacholipwa sasa (TZS):`, String(balance));
+      const input = prompt(`Deni la ${rec.clientName} ni ${fmtMoney(balance)}. Weka kiasi kinacholipwa (TZS):`, String(balance));
       if (input === null) return;
       const amount = Number(input);
-      if (isNaN(amount) || amount <= 0) {
-        alert('Weka kiasi sahihi zaidi ya 0.');
-        return;
-      }
+      if (isNaN(amount) || amount <= 0) return;
       rec.paid = Number(rec.paid || 0) + amount;
       saveJson(RECORDS_KEY, records);
       renderAll();
@@ -317,13 +439,21 @@
       renderAll();
     };
 
-    function renderStats() {
+    function renderDashboard() {
       const clients = loadJson(CLIENTS_KEY);
       const records = loadJson(RECORDS_KEY);
+      const remindersCount = records.filter((r) => Boolean(r.nextDate)).length;
       const totalDebt = records.reduce((sum, r) => sum + Math.max(0, Number(r.cost || 0) - Number(r.paid || 0)), 0);
-      el('statClients').textContent = String(clients.length);
-      el('statRecords').textContent = String(records.length);
-      el('statDebts').textContent = fmtMoney(totalDebt);
+
+      el('dClients').textContent = String(clients.length);
+      el('dReminders').textContent = String(remindersCount);
+      el('dDebts').textContent = fmtMoney(totalDebt);
+      el('dRecords').textContent = String(records.length);
+
+      const lastBackup = localStorage.getItem(BACKUP_META_KEY);
+      if (lastBackup) {
+        el('backupMeta').textContent = 'Backup ya mwisho: ' + lastBackup;
+      }
     }
 
     function renderClients() {
@@ -348,80 +478,8 @@
       `).join('');
     }
 
-    function recordCardHtml(r, showPayButton) {
+    function recordCardHtml(r, allowPay) {
       const cost = Number(r.cost || 0);
       const paid = Number(r.paid || 0);
       const balance = Math.max(0, cost - paid);
-      const waMsg = encodeURIComponent(`Habari ${r.clientName}, taarifa ya huduma ya mifugo (${r.animal})${balance > 0 ? `. Salio/Deni: ${fmtMoney(balance)}` : ''}${r.nextDate ? `. Marudio: ${r.nextDate}` : ''}. Asante - VetCare TZ.`);
-
-      return `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <strong>${escapeHtml(r.clientName)} — ${escapeHtml(r.animal)}</strong>
-            ${balance > 0
-              ? `<span class="badge badge-debt">Deni: ${fmtMoney(balance)}</span>`
-              : `<span class="badge badge-paid">Imelipwa</span>`}
-          </div>
-          <p class="meta">Simu: ${escapeHtml(r.phone)} • Eneo: ${escapeHtml(r.location)}</p>
-          <p class="meta">Huduma: ${escapeHtml(r.serviceDate)}${r.nextDate ? ` • <span class="badge badge-due">Marudio: ${escapeHtml(r.nextDate)}</span>` : ''}</p>
-          ${r.symptoms ? `<p class="meta"><strong>Dalili:</strong> ${escapeHtml(r.symptoms)}</p>` : ''}
-          ${r.treatment ? `<p class="meta"><strong>Matibabu/Dawa:</strong> ${escapeHtml(r.treatment)}</p>` : ''}
-          <div class="money-box">
-            Gharama: <strong>${fmtMoney(cost)}</strong> • Imelipwa: <strong>${fmtMoney(paid)}</strong> • Deni: <strong class="stat-debt">${fmtMoney(balance)}</strong>
-          </div>
-          <div class="actions">
-            ${showPayButton && balance > 0 ? `<button type="button" class="btn btn-pay" onclick="recordPayment('${r.id}')">Lipia Deni</button>` : ''}
-            <a class="btn btn-call" href="tel:${encodeURIComponent(r.phone)}">Piga</a>
-            <a class="btn btn-sms" href="sms:${encodeURIComponent(r.phone)}?body=${waMsg}">SMS</a>
-            <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${formatWaPhone(r.phone)}?text=${waMsg}">WhatsApp</a>
-            <button type="button" class="btn btn-del" onclick="deleteRecord('${r.id}')">Futa</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRecords() {
-      const q = el('recordSearch').value.trim().toLowerCase();
-      const records = loadJson(RECORDS_KEY).filter((r) => {
-        const balance = Math.max(0, Number(r.cost || 0) - Number(r.paid || 0));
-        if (activeFilter === 'debt' && balance <= 0) return false;
-        if (activeFilter === 'paid' && balance > 0) return false;
-        if (activeFilter === 'followup' && !r.nextDate) return false;
-        return [r.clientName, r.phone, r.location, r.animal, r.symptoms, r.treatment, r.serviceDate, r.nextDate]
-          .join(' ').toLowerCase().includes(q);
-      });
-
-      if (!records.length) {
-        el('recordsList').innerHTML = '<div class="card"><p class="meta">Hakuna kumbukumbu zinazolingana na chujio au utafutaji huu.</p></div>';
-        return;
-      }
-      el('recordsList').innerHTML = records.map((r) => recordCardHtml(r, true)).join('');
-    }
-
-    function renderDebts() {
-      const debtors = loadJson(RECORDS_KEY).filter((r) => Math.max(0, Number(r.cost || 0) - Number(r.paid || 0)) > 0);
-      if (!debtors.length) {
-        el('debtsList').innerHTML = '<div class="card"><p class="meta">Hakuna mteja mwenye deni kwa sasa.</p></div>';
-        return;
-      }
-      el('debtsList').innerHTML = debtors.map((r) => recordCardHtml(r, true)).join('');
-    }
-
-    function renderAll() {
-      populateClientSelect();
-      renderStats();
-      renderClients();
-      renderRecords();
-      renderDebts();
-    }
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+      const waMsg = encodeURIComponent(`Habari ${r.clientName
